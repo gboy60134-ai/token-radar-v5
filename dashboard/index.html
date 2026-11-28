@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">N</div>
+    <div>
+      <h1>Northlight</h1>
+      <p class="sub">Token launch radar — which pre-token protocol is worth farming next</p>
+    </div>
+  </div>
+  <div class="meta" id="metaLine"></div>
+</header>
+
+<section class="how" id="howBox">
+  <h2>How the board is built</h2>
+  <p id="methodLine"></p>
+  <div class="stats" id="statLine"></div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name, slug or category…" aria-label="Search protocols">
+  <select id="cat" aria-label="Category filter"></select>
+  <div class="verdicts" role="group" aria-label="Verdict filter">
+    <button data-v="All" class="on">All</button>
+    <button data-v="Farm">Farm</button>
+    <button data-v="Watch">Watch</button>
+    <button data-v="Skip">Skip</button>
+  </div>
+  <label class="watchonly"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <button id="csvBtn" type="button">Download CSV</button>
+</section>
+
+<main>
+  <section class="detail" id="detail" hidden>
+    <button id="closeDetail" type="button" aria-label="Close detail">×</button>
+    <div id="detailBody"></div>
+  </section>
+
+  <table id="board">
+    <thead><tr>
+      <th data-k="r">#</th>
+      <th data-k="n">Protocol</th>
+      <th data-k="c">Category</th>
+      <th data-k="t">TVL</th>
+      <th data-k="g">7d</th>
+      <th data-k="iv">Implied value</th>
+      <th data-k="o">Launch odds</th>
+      <th data-k="ev">Expected value</th>
+      <th data-k="v">Verdict</th>
+      <th data-k="f">Farm $/h</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="countLine"></p>
+</main>
+
+<footer>
+  <p>Values are this radar's own estimates from the sealed snapshot of 14 Nov 2026: every protocol on this board records no token. Expected value = implied value × 12-month launch odds. Farm rate = a $1,000-ticket farmer's share of a 10% community allocation, per hour of the plan's work, before odds; the verdict also requires the odds shown.</p>
+</footer>
+
+<script src="rows.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
